@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MechLab — Friendly Applied Mechanics Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <button type="button" class="brand-btn" id="brand-home-btn" aria-label="MechLab Home">
+          <span class="brand-logo" aria-hidden="true">⚙</span>
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="appName">MechLab</span>
+            <span class="brand-tag" data-i18n="appTagline">Visual Applied Mechanics</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn active" data-view="home" data-i18n="navHome">Home</button>
+        <button type="button" class="nav-btn" data-view="simulators" data-i18n="navSimulators">Simulators</button>
+        <button type="button" class="nav-btn" data-view="concepts" data-i18n="navConcepts">Concept Cards</button>
+        <button type="button" class="nav-btn" data-view="quiz" data-i18n="navQuiz">Practice Quiz</button>
+        <button type="button" class="nav-btn" data-view="progress" data-i18n="navProgress">My Progress</button>
+      </nav>
+
+      <div class="header-controls">
+        <label class="sr-only" for="lang-select">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="simple_hi_note" disabled>More languages coming soon</option>
+        </select>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-btn"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- ==================== HOME SECTION ==================== -->
+    <section id="view-home" class="view-section active" aria-labelledby="home-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="calm-badge">No timers • No pressure • Learn at your own pace</p>
+          <h1 id="home-heading" data-i18n="heroTitle">Understand mechanics by seeing how forces move.</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Applied Mechanics does not have to feel abstract. Move sliders, drag arrows, and watch every equation come alive in small, friendly steps.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="start-learning-btn" data-i18n="startLearning">
+              Start learning →
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" data-goto-view="concepts">
+              Read Concept Cards
+            </button>
+          </div>
+        </div>
+        <div class="hero-tip-box" aria-label="Friendly study tip">
+          <h2>How MechLab helps you</h2>
+          <ul class="friendly-list">
+            <li><strong>1. Play first:</strong> Move sliders and see what changes.</li>
+            <li><strong>2. Solve step by step:</strong> Click Guided Mode in any simulator.</li>
+            <li><strong>3. Check gently:</strong> Practice quizzes give 3 levels of hints.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 data-i18n="topicsHeading">Choose a Topic</h2>
+        <p class="section-sub">Each card shows how much you have explored so far.</p>
+      </div>
+
+      <div id="home-topic-grid" class="topic-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== SIMULATORS SECTION ==================== -->
+    <section id="view-simulators" class="view-section" aria-labelledby="sim-section-heading">
+      <div class="section-header sim-top-bar">
+        <div>
+          <h1 id="sim-section-heading">Interactive Simulators</h1>
+          <p class="section-sub">Pick a topic tab below. Every slider updates the picture and numbers right away.</p>
+        </div>
+      </div>
+
+      <!-- Simulator Tabs -->
+      <div class="sim-tabs" role="tablist" aria-label="Mechanics simulators">
+        <button type="button" class="sim-tab active" role="tab" aria-selected="true" data-sim="forces">
+          <span aria-hidden="true">↗</span> Forces &amp; Equilibrium
+        </button>
+        <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="beams">
+          <span aria-hidden="true">▬</span> Beams &amp; Loads
+        </button>
+        <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="incline">
+          <span aria-hidden="true">⊿</span> Inclined Plane
+        </button>
+        <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="projectile">
+          <span aria-hidden="true">⌒</span> Projectile Motion
+        </button>
+        <button type="button" class="sim-tab" role="tab" aria-selected="false" data-sim="pulley">
+          <span aria-hidden="true">⊙</span> Pulley &amp; Masses
+        </button>
+      </div>
+
+      <!-- Simulator 1: Forces & Equilibrium -->
+      <div id="sim-panel-forces" class="sim-panel active" role="tabpanel">
+        <div class="sim-layout">
+          <div class="canvas-card">
+            <div class="card-head">
+              <h2>Forces on a Point</h2>
+              <span class="hint-pill">Drag arrow tips on canvas or use sliders</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-forces" aria-label="Interactive force vectors diagram on XY axes"></canvas>
+            </div>
+            <div id="forces-status" class="status-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="controls-head">
+              <h3>Controls (SI Units)</h3>
+              <div class="mini-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="forces-add-btn">+ Add Force</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="forces-balance-btn">Show balancing force</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="forces-reset-btn">Reset</button>
+              </div>
+            </div>
+
+            <div id="forces-controls-list" class="control-groups">
+              <!-- Populated by sim-forces.js -->
+            </div>
+
+            <div class="readout-box" aria-live="polite">
+              <h4>Live Resultant &amp; Components</h4>
+              <div id="forces-readout" class="readout-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 2: Beams (Supports & Loads) -->
+      <div id="sim-panel-beams" class="sim-panel" role="tabpanel">
+        <div class="sim-layout">
+          <div class="canvas-card">
+            <div class="card-head">
+              <h2>Beam, Shear Force (SFD) &amp; Bending Moment (BMD)</h2>
+              <span class="hint-pill">Drag loads left or right on the beam</span>
+            </div>
+            <div class="canvas-wrap canvas-wrap-tall">
+              <canvas id="canvas-beams" aria-label="Interactive beam with shear force and bending moment diagrams"></canvas>
+            </div>
+            <div id="beams-status" class="status-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="controls-head">
+              <h3>Beam Setup &amp; Loads</h3>
+              <button type="button" class="btn btn-sm btn-ghost" id="beams-reset-btn">Reset</button>
+            </div>
+
+            <div class="control-group">
+              <label for="beam-type-select">Support Type</label>
+              <select id="beam-type-select" class="input-control">
+                <option value="simply-supported">Simply Supported (Pin + Roller)</option>
+                <option value="cantilever">Cantilever (Fixed Wall at Left)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="beam-length-slider">Beam Length (L)</label>
+                <span class="value-chip" id="beam-length-val">8.0 m</span>
+              </div>
+              <input type="range" id="beam-length-slider" min="4" max="12" step="0.5" value="8" />
+            </div>
+
+            <div class="mini-actions wrap-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="beam-add-point-btn">+ Point Load</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="beam-add-udl-btn">+ UDL Load</button>
+            </div>
+
+            <div id="beams-loads-list" class="control-groups">
+              <!-- Populated by sim-beams.js -->
+            </div>
+
+            <div class="readout-box" aria-live="polite">
+              <h4>Support Reactions &amp; Peak Values</h4>
+              <div id="beams-readout" class="readout-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 3: Inclined Plane & Friction -->
+      <div id="sim-panel-incline" class="sim-panel" role="tabpanel">
+        <div class="sim-layout">
+          <div class="canvas-card">
+            <div class="card-head">
+              <h2>Block on an Inclined Plane</h2>
+              <span class="hint-pill">Watch the Free Body Diagram change live</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-incline" aria-label="Block on an inclined plane with free body diagram"></canvas>
+            </div>
+            <div id="incline-status" class="status-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="controls-head">
+              <h3>Slope &amp; Block Settings</h3>
+              <button type="button" class="btn btn-sm btn-ghost" id="incline-reset-btn">Reset</button>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="incline-angle">Slope Angle (θ)</label>
+                <span class="value-chip" id="incline-angle-val">25°</span>
+              </div>
+              <input type="range" id="incline-angle" min="0" max="90" step="1" value="25" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="incline-mass">Block Mass (m)</label>
+                <span class="value-chip" id="incline-mass-val">10 kg</span>
+              </div>
+              <input type="range" id="incline-mass" min="0" max="50" step="1" value="10" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="incline-mu">Friction Coefficient (μ)</label>
+                <span class="value-chip" id="incline-mu-val">0.35</span>
+              </div>
+              <input type="range" id="incline-mu" min="0" max="1" step="0.05" value="0.35" />
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="incline-show-components" checked />
+              <label for="incline-show-components">Show weight components (mg sin θ, mg cos θ)</label>
+            </div>
+
+            <div class="readout-box" aria-live="polite">
+              <h4>Calculated Forces (g = 9.81 m/s²)</h4>
+              <div id="incline-readout" class="readout-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 4: Projectile Motion -->
+      <div id="sim-panel-projectile" class="sim-panel" role="tabpanel">
+        <div class="sim-layout">
+          <div class="canvas-card">
+            <div class="card-head">
+              <h2>Projectile Trajectory</h2>
+              <span class="hint-pill">Live path updates as you move sliders</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-projectile" aria-label="Projectile motion curved trajectory on XY graph"></canvas>
+            </div>
+            <div id="projectile-status" class="status-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="controls-head">
+              <h3>Launch Settings</h3>
+              <div class="mini-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="proj-play-btn">▶ Launch</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="proj-reset-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="proj-speed">Initial Speed (v₀)</label>
+                <span class="value-chip" id="proj-speed-val">20 m/s</span>
+              </div>
+              <input type="range" id="proj-speed" min="0" max="50" step="1" value="20" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="proj-angle">Launch Angle (θ)</label>
+                <span class="value-chip" id="proj-angle-val">45°</span>
+              </div>
+              <input type="range" id="proj-angle" min="0" max="90" step="1" value="45" />
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="proj-show-vel" checked />
+              <label for="proj-show-vel">Show velocity components (vₓ, vᵧ)</label>
+            </div>
+
+            <div class="readout-box" aria-live="polite">
+              <h4>Flight Summary (g = 9.81 m/s²)</h4>
+              <div id="projectile-readout" class="readout-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator 5: Pulley & Connected Bodies -->
+      <div id="sim-panel-pulley" class="sim-panel" role="tabpanel">
+        <div class="sim-layout">
+          <div class="canvas-card">
+            <div class="card-head">
+              <h2>Connected Masses on a Smooth Pulley</h2>
+              <span class="hint-pill">Watch which mass moves down and how rope tension reacts</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-pulley" aria-label="Two masses hanging over a pulley showing tension and acceleration"></canvas>
+            </div>
+            <div id="pulley-status" class="status-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="controls-card">
+            <div class="controls-head">
+              <h3>Masses</h3>
+              <div class="mini-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="pulley-play-btn">⏸ Pause</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="pulley-reset-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="pulley-m1">Left Mass (m₁)</label>
+                <span class="value-chip" id="pulley-m1-val">8 kg</span>
+              </div>
+              <input type="range" id="pulley-m1" min="0" max="50" step="1" value="8" />
+            </div>
+
+            <div class="control-group">
+              <div class="slider-label-row">
+                <label for="pulley-m2">Right Mass (m₂)</label>
+                <span class="value-chip" id="pulley-m2-val">5 kg</span>
+              </div>
+              <input type="range" id="pulley-m2" min="0" max="50" step="1" value="5" />
+            </div>
+
+            <div class="readout-box" aria-live="polite">
+              <h4>Motion &amp; Rope Tension (g = 9.81 m/s²)</h4>
+              <div id="pulley-readout" class="readout-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Mode & Quick Concept Bar inside every Simulator -->
+      <div class="sim-footer-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="open-guided-btn">
+          🧭 Solve step by step (Guided Mode)
+        </button>
+        <button type="button" class="btn btn-secondary" id="sim-to-concept-btn">
+          📖 View Concept Card for this topic
+        </button>
+        <button type="button" class="btn btn-secondary" id="sim-to-quiz-btn">
+          ✏️ Practice 5 Questions
+        </button>
+      </div>
+
+      <!-- Guided Mode Interactive Panel -->
+      <section id="guided-mode-panel" class="guided-panel hidden" aria-label="Guided step-by-step solver">
+        <div class="guided-header">
+          <div>
+            <span class="calm-badge">Guided Mode</span>
+            <h2 id="guided-title">Step-by-Step Solution</h2>
+            <p class="section-sub">Uses the exact numbers currently on your simulator.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="close-guided-btn" aria-label="Close Guided Mode">
+            ✕ Close
+          </button>
+        </div>
+
+        <div id="guided-progress-pills" class="guided-pills" aria-label="Solution steps progress"></div>
+
+        <div id="guided-body" class="guided-body">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== CONCEPT CARDS SECTION ==================== -->
+    <section id="view-concepts" class="view-section" aria-labelledby="concepts-heading">
+      <div class="section-header">
+        <h1 id="concepts-heading">Concept Cards</h1>
+        <p class="section-sub">Short, plain-English summaries with everyday examples. No heavy jargon.</p>
+      </div>
+
+      <div id="concept-cards-container" class="concepts-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== PRACTICE QUIZ SECTION ==================== -->
+    <section id="view-quiz" class="view-section" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <h1 id="quiz-heading">Gentle Practice Quiz</h1>
+        <p class="section-sub">No timer. Questions adapt to how you are doing, with 3 levels of hints whenever you need a hand.</p>
+      </div>
+
+      <div class="quiz-topic-bar" id="quiz-topic-selector" role="group" aria-label="Select quiz topic">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div id="quiz-stage" class="quiz-card">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== MY PROGRESS SECTION ==================== -->
+    <section id="view-progress" class="view-section" aria-labelledby="progress-heading">
+      <div class="section-header">
+        <h1 id="progress-heading">My Progress</h1>
+        <p class="section-sub">Saved safely in this browser. Every small step counts.</p>
+      </div>
+
+      <div id="progress-dashboard">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MechLab • Built for first-year engineering learners • Uses g = 9.81 m/s² &amp; SI units • Works completely offline</p>
+  </footer>
+
+  <!-- Scripts loaded in order (no ES modules so opening index.html directly via file:// works everywhere) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/sim-forces.js"></script>
+  <script src="js/sim-beams.js"></script>
+  <script src="js/sim-incline.js"></script>
+  <script src="js/sim-projectile.js"></script>
+  <script src="js/sim-pulley.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
